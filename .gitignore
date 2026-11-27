@@ -145,3 +145,8 @@ day_1/model.png
 day_2/training*/
 day_2/saved_model/
 solutions/saved_model/
+
+# Files the notebooks write when they run (models and logs, rebuilt by a re-run)
+day_1/dnn_model.keras
+day_1/my_logs/
+day_3/pretrained_transfer_learning/models/

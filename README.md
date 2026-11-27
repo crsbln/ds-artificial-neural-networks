@@ -61,6 +61,33 @@ Optional deep-dive once you finish the other days. You rarely build a network fr
 | [**pyproject.toml**](pyproject.toml) | Project configuration and dependencies. |
 | [**uv.lock**](uv.lock) | Dependency lock file. |
 
+## My work
+
+All seven notebooks are worked through and saved with their outputs (run on 2026-11-27 on a Windows PC, CPU only, TensorFlow 2.21). Exercise answers sit in the notebooks themselves, right under each exercise. The `solutions/` folder is untouched.
+
+Honest note: this pass was delegated to Claude (an AI assistant) on 2026-11-27. My own review of it is still pending.
+
+| Notebook | What was done | Result of this run |
+|---|---|---|
+| `day_1/01_regression_tensorflow_keras` | Walk-through executed, my notes added at the end | Deep network: 1.70 MPG average miss on the test cars (one neuron with all inputs: 2.49) |
+| `day_1/02_classification_tensorflow_keras` | Both exercises: loss curve with discussion, ten model variants | Lesson model catches 70 % of failing cars (test recall 0.70); a wider model 0.715 |
+| `day_2/03_overfit_underfit` | Executed with the full 2,000 epochs, result texts rewritten for this run, early stopping and a summary table added | L2 is best (test MSE 8.04); the plain large network overfits (12.76) |
+| `day_2/04_load_saved_models` | Exercise solved | The scaler differs: MSE 102.32 with the wrong one, 12.76 with the right one |
+| `day_3/cnn/cnn_keras` | Convolution and pooling by hand, kernel questions answered, 13 variants, a best model | Lesson model 97.49 % on the test digits, my best model 98.88 % |
+| `day_3/pretrained_transfer_learning/...` | The "cleaver" question, ResNet50 base, a small CNN from scratch | 6 validation photos only: all three models within noise (details in the notebook) |
+| `bonus/00_dnn_from_scratch` | Every function written, gradient checked, tuning, learning rates, other datasets | Our NumPy network: 100 % on the moons test set (logistic regression: 88.7 %) |
+
+Small changes to the template, each marked with a comment in its cell:
+
+- Shell commands that only exist on Mac and Linux (`!rm -rf`, `!mkdir -p`, `!ls`, `!unzip`) are replaced by Python lines that work everywhere.
+- Notebook 01: the model builder gets the input size (otherwise Keras 3 prints "0 (unbuilt)" in the summary), and the DNN horsepower model is scored on the test data like all the others (the template scored it on the training data).
+- Notebook 02 and the CNN notebook get a working seed (`tf.keras.utils.set_random_seed`), and long training logs print one line per epoch.
+- Not done: the optional Kaggle dataset in the transfer-learning exercise (needs a Kaggle account).
+
+To run everything again: follow the setup below, then run notebook 01 before anything that loads its model, and notebook 03 before 04. Notebook 03 trains seven networks for up to 2,000 epochs and took about 40 minutes here; every other notebook takes 1 to 8 minutes. The notebooks write models and logs next to themselves (`day_1/dnn_model.keras`, `day_2/saved_model/`, `day_3/pretrained_transfer_learning/models/`); these are git-ignored. `day_2/training_history_03.csv` keeps the training curves of notebook 03.
+
+A visual step-by-step guide to this repo (PDF, for beginners): `W11 Neural Networks (ds-artificial-neural-networks).pdf` in my "PDF Tutor Guides" folder.
+
 ## Setup
 
 Use [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.13.5 or newer
